@@ -15,7 +15,8 @@ import DOB from "@salesforce/schema/Lead.BirthDate";
 import MED from "@salesforce/schema/Lead.Are_you_taking_any_medication_c__c";
 
 export default class LeadForm extends LightningElement {
-    @track successMessage = false;
+    successMessage = false;
+    errorMessage = false;
 
     leadFields = [
         FIRSTNAME_FIELD,
@@ -31,25 +32,18 @@ export default class LeadForm extends LightningElement {
         DESCRIPTION,
         MED
     ];
+    handleSuccess() {
+        this.successMessage = true;
+        this.errorMessage = false
+      window.location.href = 'https://healthcarecloudmetic.my.site.com/leadForm1';
 
-    async handleSubmit(event) {
-        event.preventDefault(); // stop default form submit
-
-        const fields = {};
-        this.template.querySelectorAll("lightning-input-field").forEach((f) => {
-            fields[f.fieldName] = f.value;
-        });
-
-        try {
-            const leadId = await createOrUpdateLead({ leadInput: fields });
-            this.successMessage = true;
-
-            console.log("Lead processed: " + leadId);
-
-            // Optional redirect
-            // window.location.href = "https://www.google.com";
-        } catch (error) {
-            console.error(error);
-        }
     }
+    handleError() {
+        this.errorMessage = true;
+        this.successMessage = false;
+    }
+
+
+
+          
 }

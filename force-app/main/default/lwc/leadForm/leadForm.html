@@ -1,7 +1,11 @@
 <template>
   <lightning-card title="Patient Form" icon-name="standard:lead">
 
-    <form onsubmit={handleSubmit}>
+    <lightning-record-edit-form
+      object-api-name="Lead"
+      onsuccess={handleSuccess}
+      onerror={handleError}
+    >
       <lightning-messages></lightning-messages>
 
       <div class="slds-grid slds-wrap">
@@ -10,7 +14,7 @@
             key={field.fieldApiName}
             class="slds-col slds-size_1-of-2 slds-p-horizontal_small"
           >
-            <lightning-input-field field-name={field}></lightning-input-field>
+            <lightning-input-field field-name={field.fieldApiName}></lightning-input-field>
           </div>
         </template>
       </div>
@@ -18,11 +22,16 @@
       <div class="slds-align_absolute-center slds-m-top_medium">
         <lightning-button variant="brand" type="submit" label="Submit Lead"></lightning-button>
       </div>
-    </form>
+    </lightning-record-edit-form>
 
     <template if:true={successMessage}>
       <p style="color: green; font-size: 18px; padding: 10px">
         Lead saved successfully!
+      </p>
+    </template>
+    <template if:true={errorMessage}>
+      <p style="color: rgb(233, 21, 21); font-size: 18px; padding: 10px">
+        Error saving lead :Email is already used.
       </p>
     </template>
 
